@@ -1,0 +1,27 @@
+#include <stdio.h>
+#include "libft.h"
+
+char    *ft_strrchr(const char *str, int c)
+{
+    int i;
+
+    i = 0;
+    while (str[i] != '\0')
+        i++;
+    while (i >= 0)
+    {
+        if (str[i] == c)
+            return ((char *)&str[i]);
+        i--;
+    }
+    return (0);
+}
+
+int main(void)
+{
+    char    s1[] = "azertyazerty";
+
+    printf("%s\n", ft_strrchr(s1, 't'));
+    printf("%s\n", ft_strrchr(s1, '\0'));
+}
+
